@@ -22,7 +22,7 @@ def shell(title, active, main):
     """Wrap page content in the shared navigation and site layout."""
     nav = ''.join(f'<a href="{href}"'+(' aria-current="page"' if key == active else '')+f'>{label}</a>' for key, href, label in [('research','/research/','Research'),('about','/about/','About'),('contact','/contact/','Contact')])
     return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Amirali Sajadi. Research on AI-assisted software development, software security, and vulnerability analysis at Drexel University."><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f5f8fc"><script>try{{const t=localStorage.getItem("amirali-theme");document.documentElement.dataset.theme=t|| (matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}}catch(e){{}}</script><title>{title}</title><link rel="stylesheet" href="/style.css?v=20261109f"><script src="/vendor/lucide.min.js" defer></script><script src="/script.js" defer></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Amirali Sajadi. Research on AI-assisted software development, software security, and vulnerability analysis at Drexel University."><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f5f8fc"><script>try{{const t=localStorage.getItem("amirali-theme");document.documentElement.dataset.theme=t|| (matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}}catch(e){{}}</script><title>{title}</title><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="stylesheet" href="/style.css?v=20261109f"><script src="/vendor/lucide.min.js" defer></script><script src="/script.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-header wrap"><a class="home-link" href="/">Amirali Sajadi</a><nav aria-label="Main navigation">{nav}</nav><button class="theme-toggle" type="button" aria-label="Switch to dark mode"><i data-lucide="moon" aria-hidden="true"></i></button></header>{main}<footer class="wrap"><span>Amirali Sajadi</span><div><a href="/assets/cv.pdf" target="_blank" rel="noopener">CV</a><a href="https://scholar.google.com/citations?user=wyZsULIAAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a><a href="https://github.com/AmiraliSajadi" target="_blank" rel="noopener">GitHub</a><span>amirali.sajadi [at] drexel.edu</span></div></footer></body></html>'''
 
 def tile(key):
@@ -31,7 +31,7 @@ def tile(key):
     figure_class = '' if key in SPACED_FIGURES else ' figure-fill'
     return f'''<article class="work-tile"><button class="tile-image{figure_class}" type="button" data-figure-key="{key}" aria-label="Enlarge image for {escape(p['title'],quote=True)}"><img src="/assets/{p['image']}" alt="{escape(p.get('imageAlt', 'Figure from ' + p['title']),quote=True)}" loading="lazy"></button><div class="tile-meta">{VENUES[key]} <span>{p['year']}</span></div><h3><a href="/research/#paper-{key}">{SHORT[key]}</a></h3><p>{escape(p['summary'])}</p></article>'''
 
-intro = '''<section class="profile-intro" aria-labelledby="profile-name"><aside class="home-profile"><a class="home-profile-photo" href="/about/" aria-label="About Amirali Sajadi"><img src="/assets/portrait.jpg" width="1388" height="1328" alt="Amirali Sajadi"></a><h1 id="profile-name">Amirali Sajadi</h1><p class="profile-affiliation">PhD Candidate</p></aside><div class="home-overview"><div class="intro-label">Computer science · Drexel University</div><p>I study security risks in AI-generated code and develop methods for vulnerability analysis and exploitability confirmation.</p><p>My earlier work examined interpersonal trust and emotions in developer conversations, and the use of psycholinguistic tools in software engineering.</p><div class="overview-links"><a class="profile-about-link" href="/about/">About me ↗</a><a href="/assets/cv.pdf" target="_blank" rel="noopener">CV ↗</a><a href="https://scholar.google.com/citations?user=wyZsULIAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a></div><div class="overview-research"><a class="primary-link" href="/research/">Explore my research <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></section>'''
+intro = '''<section class="profile-intro" aria-labelledby="profile-name"><aside class="home-profile"><a class="home-profile-photo" href="/about/" aria-label="About Amirali Sajadi"><img src="/assets/portrait.jpg" width="1388" height="1328" alt="Amirali Sajadi"></a><h1 id="profile-name">Amirali Sajadi</h1><p class="profile-affiliation">PhD Candidate</p></aside><div class="home-overview"><div class="intro-label">Computer science · Drexel University</div><p>I study the security of AI-generated code, program analysis, and vulnerability analysis. I’m also exploring memory safety at the C–Rust boundary.</p><p>My earlier work examined interpersonal trust and emotions in developer conversations, and the use of psycholinguistic tools in software engineering.</p><div class="overview-links"><a class="profile-about-link" href="/about/">About me ↗</a><a href="/assets/cv.pdf" target="_blank" rel="noopener">CV ↗</a><a href="https://scholar.google.com/citations?user=wyZsULIAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a></div><div class="overview-research"><a class="primary-link" href="/research/">Explore my research <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></section>'''
 themes = ''
 for n, (key, title, summary, ids) in enumerate(TOPICS, 1):
     themes += f'''<section class="research-theme theme-{key}" aria-labelledby="theme-{key}"><div class="theme-heading"><div class="theme-topline"><span class="theme-icon"><i data-lucide="{dict(exploitation='bug',analysis='scan-line',risks='shield-check',human='messages-square')[key]}" aria-hidden="true"></i></span><span class="theme-index">{'Earlier work' if key == 'human' else f'Research theme 0{n}'}</span></div><h2 id="theme-{key}">{title}</h2><p>{summary}</p><a class="theme-link" href="/research/?topic={key}">Papers and details <span aria-hidden="true">↗</span></a></div><div class="work-grid grid-count-{len(ids)}">{''.join(tile(i) for i in ids)}</div></section>'''
@@ -42,12 +42,14 @@ def paper_row(p):
     figure_class = '' if p['id'] in SPACED_FIGURES else ' figure-fill'
     meta_class = ' paper-meta-with-track' if p.get('track') else ''
     track = f'<span class="paper-track">{escape(p["track"])}</span>' if p.get('track') else ''
-    pdf = f'/assets/papers/{p["pdf"]}' if p.get('pdf') else None
-    heading = f'<a href="{pdf}" target="_blank" rel="noopener">{escape(p["title"])}</a>' if pdf else escape(p['title'])
+    paper_url = p.get('paperUrl')
+    if not paper_url and p.get('pdf'):
+        paper_url = f'/assets/papers/{p["pdf"]}'
+    paper_url = escape(paper_url, quote=True) if paper_url else None
+    heading = f'<a href="{paper_url}" target="_blank" rel="noopener">{escape(p["title"])}</a>' if paper_url else escape(p['title'])
     links = ''
-    for key, label in [('pdf','Paper'),('code','Code'),('demo','Video')]:
-        if p.get(key):
-            url = pdf if key == 'pdf' else p[key]
+    for url, label in [(paper_url, 'Paper'), (p.get('code'), 'Code'), (p.get('demo'), 'Video')]:
+        if url:
             links += f'<a href="{url}" target="_blank" rel="noopener">{label} ↗</a>'
     abstract = ''
     if p.get('abstract') and p['abstract'] != p['summary']:
@@ -63,7 +65,7 @@ about = '''<main id="main" class="wrap page-main">
   <figure class="about-photo"><img src="/assets/personal/about-portrait.png" alt="Amirali outdoors at dusk with city lights in the background" width="886" height="1329"></figure>
   <div class="about-copy">
     <p>I’m a computer science PhD candidate at Drexel University, where I’ve been since 2022. I work with <a href="https://www.cs.drexel.edu/~csg63/" target="_blank" rel="noopener">Dr. Gordon</a> on software security and AI.</p>
-    <p>I study how AI coding agents affect software security. My goal is to reduce the risks they introduce and use their capabilities to find and confirm vulnerabilities.</p>
+    <p>I study how AI coding agents affect software security. My goal is to reduce the risks they introduce and use their capabilities to find and confirm vulnerabilities. I’m also exploring memory safety at the C–Rust boundary.</p>
     <p>My earlier work studied trust and emotions in developer conversations.</p>
     <p>I also teach computer science classes, assist with other courses, and mentor undergraduate researchers.</p>
     <div class="about-links"><a href="/assets/cv.pdf" target="_blank" rel="noopener">Curriculum vitae ↗</a><a href="/contact/">Contact ↗</a></div>

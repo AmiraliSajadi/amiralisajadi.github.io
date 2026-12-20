@@ -30,8 +30,8 @@
     "venue": "Preprint",
     "year": "2026",
     "summary": "Recurring causes of false positives in CodeQL and query refinements evaluated on Java vulnerabilities.",
-    "pdf": "codeql.pdf",
-    "authors": "Amirali Sajadi, Kostadin Damevski, and Preetha Chatterjee",
+    "paperUrl": "https://arxiv.org/abs/2609.04535",
+    "authors": "Amirali Sajadi, Saikat Dutta, and Preetha Chatterjee",
     "image": "sast-white.png",
     "abstract": ""
   },
